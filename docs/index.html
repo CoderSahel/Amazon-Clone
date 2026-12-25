@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Shop: a web design exercise, not a real store</title>
+  <meta name="description" content="A practice project that copies the layout of a large online shop. Not affiliated with Amazon. Nothing is for sale.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23246b5b'/%3E%3Cpath d='M7 9h4l3 11h9l3-8H12' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <p class="notice"><strong>Practice project.</strong> Not a real shop and not affiliated with Amazon. Nothing is for sale. Never enter personal details here.</p>
+  <header>
+    <div class="navbar">
+      <a class="wordmark" id="home" href="./">Practice Shop</a>
+      <form class="nav-search" id="search-form" role="search">
+        <select id="category" aria-label="Department"><option value="all">All</option></select>
+        <input id="search" type="search" placeholder="Search products" aria-label="Search products" maxlength="60" autocomplete="off">
+        <button>Search</button>
+      </form>
+      <a class="cart-link" id="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+    </div>
+    <nav class="panel" aria-label="Page sections">
+      <a href="#departments">Departments</a>
+      <a href="#products">Products</a>
+      <a href="#about">About this project</a>
+      <a href="https://github.com/CoderSahel/Amazon-Clone">Code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>A shop front, built for practice</h1>
+      <p>Search the products, open a department and fill the cart. The products and prices are made up.</p>
+    </section>
+
+    <section id="departments" aria-labelledby="departments-title">
+      <h2 id="departments-title">Departments</h2>
+      <ul class="cards" id="cards"></ul>
+    </section>
+
+    <div class="shop">
+      <section id="products" aria-labelledby="products-title">
+        <h2 id="products-title" tabindex="-1">Products</h2>
+        <p><span id="found" role="status"></span> <button id="show-all" class="plain" type="button" hidden>Show all</button></p>
+        <ul class="products" id="product-list"></ul>
+      </section>
+
+      <section id="cart" class="cart" aria-labelledby="cart-title">
+        <h2 id="cart-title" tabindex="-1">Cart</h2>
+        <p id="cart-empty">Your cart is empty.</p>
+        <div id="cart-filled" hidden>
+          <ul id="cart-lines"></ul>
+          <p class="total">Total <strong id="cart-total"></strong></p>
+          <button id="finish" type="button">Finish</button>
+          <button id="empty" class="plain" type="button">Empty cart</button>
+        </div>
+        <p id="done" role="status"></p>
+        <p class="small">The cart is saved only in this browser.</p>
+      </section>
+    </div>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this project</h2>
+      <p>I made this to practise HTML and CSS by copying the layout of a large shopping site: a dark top bar, a wide search box, department cards and a big footer. JavaScript adds the search and the cart.</p>
+      <ul>
+        <li><strong>Layout:</strong> CSS flexbox and grid, for phones and wide screens.</li>
+        <li><strong>Search:</strong> matches every word you type against product and department names.</li>
+        <li><strong>Cart:</strong> kept in your browser's local storage, up to 10 of each product.</li>
+      </ul>
+      <p>There are no accounts, orders, addresses or payments, and there is no server. Amazon is a trademark of its owner, which has no part in this project.</p>
+    </section>
+  </main>
+
+  <footer>
+    <button class="top" id="top" type="button">Back to top</button>
+    <p>By Sahel Bej. Practice project, not affiliated with Amazon.</p>
+    <p><a href="https://github.com/CoderSahel/Amazon-Clone">See the code on GitHub</a></p>
+  </footer>
+  <p id="status" class="toast" role="status"></p>
+  <noscript><p class="notice">The products and cart need JavaScript.</p></noscript>
+  <script src="shop.js?v=1"></script>
+  <script src="script.js?v=1"></script>
+</body>
+</html>
+
+<!--       _
+       .__(.)< (MEOW)
+        \___)
+ ~~~~~~~~~~~~~~~~~~-->
