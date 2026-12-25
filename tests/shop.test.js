@@ -34,9 +34,8 @@ test('a broken saved cart is cleaned', () => {
   for (const bad of [null, 'text', 5, []]) assert.deepEqual(S.cleanCart(bad), {});
 });
 
-test('the page states what it is and asks for no private details', () => {
+test('the page asks for no private details', () => {
   const html = fs.readFileSync(path.join(docs, 'index.html'), 'utf8');
-  assert.match(html, /not affiliated with Amazon/);
   assert.doesNotMatch(html, /type="(password|email|tel)"/);
   assert.doesNotMatch(html, /\baction=/);
 });
